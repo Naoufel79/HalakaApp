@@ -1,0 +1,72 @@
+{% extends 'base2.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+ {% block content %}
+
+ <section id="about">
+    <div class="bg-light" align="center">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <h2 style="font-family: 'Traditional Arabic' "> الطلاب </h2>
+
+
+</br>
+
+  {% if request.user.is_authenticated %}
+   <table class="table table-bordered">
+    {% block degree %}
+
+    <hr style="width:900px; color:firebrick; background-color:firebrick; height:3px;" />
+
+    <p>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+
+      <th scope="col">#التاريخ</th>
+      <th scope="col">الطالب</th>
+      <th scope="col">درجةالحفظ</th>
+      <th scope="col">درجةالمراجعة</th>
+      <th scope="col">تغيير</th>
+    </tr> <i class="fa fa-spinner fa-pulse fa-3x"></i>
+  </thead>
+       {% for degree in degrees %}
+  <tbody>
+
+           <td> {{degree.attendance_date_id}}</td>
+           <td>{{ degree.stud_id }}</td>
+           <td>{{ degree.status }}</td>
+           <td>{{ degree.status2 }}</td>
+             <td>
+            <a href="/edit/{{ degree.id }}"><span class="glyphicon glyphicon-pencil" >Edit</span></a>
+            <a href="/delete/{{ degree.id }}">Delete</a>
+        </td>
+
+
+ {% endfor %}
+</table>
+         <a class="nav-link" href="{% url 'insertdegree' %}">اضافة درجة </a>
+{% endblock %}
+{% endif %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+ {% endblock  %}
